@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melbourne Barber Shop and Salon — Sarno Plaza, Est. 1962</title>
+<meta name="description" content="Melbourne Barber Shop and Salon — old-school fades, hot towel shaves, beard work and hair color in Sarno Plaza since 1962. Walk-ins welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161E19;
+    --ink-2:#1E2A23;
+    --pine:#26382E;
+    --ivory:#F4EEDD;
+    --ivory-dim:#E4DBC3;
+    --brass:#C9A15A;
+    --brass-bright:#E4C079;
+    --barn:#8C2F2A;
+    --barn-bright:#B0453C;
+    --text-dark:#211B12;
+    --radius:2px;
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,.68,0,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--text-dark);
+    font-family:'Archivo',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Rye',serif;font-weight:400;margin:0;letter-spacing:.01em;}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--brass);
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px);}
+  section{position:relative;}
+  ::selection{background:var(--barn);color:var(--ivory);}
+  :focus-visible{outline:2px solid var(--brass-bright);outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- barber-pole motif (signature element) ---------- */
+  .pole-strip{
+    height:10px;
+    width:100%;
+    background:repeating-linear-gradient(
+      -45deg,
+      var(--barn) 0 14px,
+      var(--ivory) 14px 28px,
+      var(--brass) 28px 42px
+    );
+    background-size:200% 200%;
+    animation:pole-scroll 6s linear infinite;
+  }
+  @keyframes pole-scroll{ to{ background-position:120px 0; } }
+
+  .pole-cylinder{
+    position:relative;
+    width:64px;
+    border-radius:32px;
+    overflow:hidden;
+    background:repeating-linear-gradient(
+      -45deg,
+      var(--barn) 0 16px,
+      var(--ivory) 16px 32px,
+      #2451A4 32px 48px,
+      var(--ivory) 48px 64px
+    );
+    background-size:100% 90px;
+    animation:pole-turn 2.6s linear infinite;
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.15);
+  }
+  @keyframes pole-turn{ to{ background-position:0 -90px; } }
+  .pole-cap{
+    height:14px;background:linear-gradient(180deg,var(--brass-bright),var(--brass) 60%,#8a6c33);
+  }
+  .pole-cap.top{border-radius:32px 32px 4px 4px;}
+  .pole-cap.bottom{border-radius:4px 4px 32px 32px;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(22,30,25,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(201,161,90,.25);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px clamp(20px,5vw,48px);
+    max-width:var(--maxw);margin:0 auto;
+    color:var(--ivory);
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .pole-cylinder{width:20px;border-radius:10px;}
+  .brand-name{font-family:'Rye',serif;font-size:1.15rem;line-height:1.05;}
+  .brand-name small{display:block;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--brass);margin-top:2px;}
+  nav.links{display:flex;align-items:center;gap:32px;}
+  nav.links a{
+    font-size:.85rem;letter-spacing:.04em;color:var(--ivory-dim);
+    position:relative;padding:4px 0;
+  }
+  nav.links a::after{
+    content:'';position:absolute;left:0;bottom:0;height:1px;width:0;
+    background:var(--brass-bright);transition:width .3s var(--ease);
+  }
+  nav.links a:hover::after{width:100%;}
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Space Mono',monospace;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;
+    padding:11px 20px;border-radius:var(--radius);
+    border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s;
+  }
+  .btn-solid{background:var(--brass-bright);color:var(--ink);}
+  .btn-solid:hover{transform:translateY(-2px);background:var(--brass);}
+  .btn-ghost{border-color:rgba(244,238,221,.4);color:var(--ivory);}
+  .btn-ghost:hover{border-color:var(--brass-bright);color:var(--brass-bright);}
+  .call-pill{font-family:'Space Mono',monospace;font-size:.8rem;color:var(--ivory-dim);}
+  .menu-toggle{display:none;background:none;border:1px solid rgba(244,238,221,.4);color:var(--ivory);padding:8px 10px;border-radius:var(--radius);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 500px at 82% -10%, rgba(201,161,90,.16), transparent 60%),
+      linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+    color:var(--ivory);
+    padding:clamp(64px,10vw,110px) 0 clamp(56px,8vw,88px);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+  }
+  .badge-est{
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+    width:78px;height:78px;border:1px solid var(--brass);border-radius:50%;
+    font-family:'Space Mono',monospace;color:var(--brass-bright);margin-bottom:26px;
+  }
+  .badge-est b{font-size:1.05rem;font-family:'Archivo',sans-serif;font-weight:800;color:var(--ivory);}
+  .badge-est span{font-size:.55rem;letter-spacing:.15em;}
+  .hero h1{
+    font-size:clamp(2.6rem,6.6vw,4.6rem);
+    line-height:.98;text-transform:uppercase;
+    color:var(--ivory);
+  }
+  .hero h1 em{font-style:normal;color:var(--brass-bright);}
+  .hero p.lede{
+    font-size:clamp(1.02rem,1.6vw,1.2rem);
+    max-width:46ch;color:var(--ivory-dim);
+    margin:22px 0 32px;line-height:1.6;
+  }
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px;}
+  .hero-trust{
+    display:flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:.82rem;color:var(--ivory-dim);
+  }
+  .stars{color:var(--brass-bright);letter-spacing:2px;}
+  .hero-visual{display:flex;flex-direction:column;align-items:center;gap:0;}
+  .hero-visual .cap-shadow{width:64px;height:12px;background:radial-gradient(ellipse at center, rgba(0,0,0,.35), transparent 70%);margin-top:10px;}
+
+  /* ---------- marquee / trust bar ---------- */
+  .statbar{
+    background:var(--brass-bright);color:var(--ink);
+    padding:22px 0;
+  }
+  .statbar .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+  .statbar .stat b{display:block;font-family:'Rye',serif;font-size:1.6rem;line-height:1;}
+  .statbar .stat span{display:block;font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;margin-top:6px;opacity:.75;}
+  .statbar .stat + .stat{border-left:1px solid rgba(22,30,25,.2);}
+
+  /* ---------- section headers ---------- */
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(2rem,4vw,2.8rem);text-transform:uppercase;margin-top:10px;}
+  .section-head.on-dark{color:var(--ivory);}
+  .section-head p{color:#5b5240;margin-top:14px;line-height:1.65;font-size:1.02rem;}
+  .section-head.on-dark p{color:var(--ivory-dim);}
+
+  section.pad{padding:clamp(64px,9vw,104px) 0;}
+
+  /* ---------- services (ticket stubs) ---------- */
+  .services{background:var(--pine);color:var(--ivory);}
+  .ticket-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  }
+  .ticket{
+    background:var(--ivory);color:var(--text-dark);
+    border-radius:var(--radius);
+    padding:26px 24px 22px;
+    position:relative;
+    box-shadow:0 18px 40px -22px rgba(0,0,0,.6);
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+    opacity:0;transform:translateY(24px);
+  }
+  .ticket.in-view{opacity:1;transform:translateY(0);}
+  .ticket:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(0,0,0,.65);}
+  .ticket::before,.ticket::after{
+    content:'';position:absolute;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border-radius:50%;background:var(--pine);
+  }
+  .ticket::before{left:-11px;}
+  .ticket::after{right:-11px;}
+  .ticket-no{
+    font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.1em;color:var(--barn);
+  }
+  .ticket h3{font-size:1.35rem;margin:8px 0 6px;text-transform:uppercase;}
+  .ticket .meta{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:'Space Mono',monospace;font-size:.85rem;color:#6b6248;
+    border-top:1px dashed #cfc4a3;border-bottom:1px dashed #cfc4a3;
+    padding:10px 0;margin:10px 0 14px;
+  }
+  .ticket .meta b{color:var(--barn);font-size:1.05rem;}
+  .ticket p{font-size:.92rem;line-height:1.55;color:#443c2c;margin:0;}
+
+  /* ---------- about ---------- */
+  .about .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;}
+  .about h2{font-size:clamp(2rem,4vw,2.7rem);text-transform:uppercase;}
+  .about p{line-height:1.75;color:#463d2c;margin:20px 0;}
+  .pull{
+    border-left:3px solid var(--barn);
+    padding-left:20px;margin:28px 0 0;
+    font-family:'Rye',serif;font-size:1.25rem;line-height:1.4;color:var(--text-dark);
+  }
+  .pull cite{display:block;font-family:'Space Mono',monospace;font-style:normal;font-size:.72rem;letter-spacing:.1em;color:#8a7a52;margin-top:10px;text-transform:uppercase;}
+  .about-visual{
+    aspect-ratio:4/5;border-radius:var(--radius);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 26px, rgba(201,161,90,.14) 26px 27px),
+      linear-gradient(160deg, var(--ink) 0%, var(--pine) 100%);
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .about-visual svg{width:56%;height:auto;}
+
+  /* ---------- gallery ---------- */
+  .gallery{background:var(--ink);color:var(--ivory);}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:14px;
+  }
+  .gtile{
+    border-radius:var(--radius);
+    background:linear-gradient(150deg, var(--pine), var(--ink-2));
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(201,161,90,.18);
+  }
+  .gtile svg{width:34%;opacity:.55;}
+  .gtile.tall{grid-row:span 2;}
+  .gtile.wide{grid-column:span 2;}
+  .gallery-cta{
+    margin-top:34px;display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:16px;
+  }
+  .gallery-cta p{font-family:'Space Mono',monospace;font-size:.85rem;color:var(--ivory-dim);}
+
+  /* ---------- reviews ---------- */
+  .reviews .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center;}
+  .rating-block b{font-family:'Rye',serif;font-size:4.4rem;line-height:1;color:var(--text-dark);}
+  .rating-block .stars{font-size:1.3rem;display:block;margin:8px 0;}
+  .rating-block span{font-family:'Space Mono',monospace;font-size:.85rem;color:#6b6248;}
+  .review-card{
+    background:var(--ivory);border:1px solid #e6dcbd;border-radius:var(--radius);
+    padding:30px 28px;box-shadow:0 20px 44px -26px rgba(0,0,0,.35);
+  }
+  .review-card p{font-family:'Rye',serif;font-size:1.4rem;line-height:1.45;color:var(--text-dark);}
+  .review-card footer{margin-top:16px;font-family:'Space Mono',monospace;font-size:.76rem;letter-spacing:.08em;color:#8a7a52;text-transform:uppercase;}
+
+  /* ---------- visit / map ---------- */
+  .visit{background:var(--pine);color:var(--ivory);}
+  .visit .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;}
+  .info-row{display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(244,238,221,.14);}
+  .info-row:first-of-type{border-top:none;}
+  .info-row .label{width:110px;flex-shrink:0;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-bright);}
+  .info-row .val{line-height:1.6;color:var(--ivory-dim);}
+  .info-row .val a:hover{color:var(--brass-bright);}
+  .note{font-size:.78rem;color:rgba(228,219,195,.55);margin-top:6px;}
+  .map-frame{
+    border-radius:var(--radius);overflow:hidden;border:1px solid rgba(201,161,90,.3);
+    aspect-ratio:4/3;filter:grayscale(.25) sepia(.12) contrast(1.02);
+  }
+  .map-frame iframe{width:100%;height:100%;border:0;}
+
+  /* ---------- final CTA ---------- */
+  .cta-band{
+    background:linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+    color:var(--ivory);text-align:center;padding:clamp(64px,10vw,104px) 0;
+  }
+  .cta-band h2{font-size:clamp(2.1rem,5vw,3.2rem);text-transform:uppercase;}
+  .cta-band p{color:var(--ivory-dim);max-width:52ch;margin:18px auto 34px;line-height:1.6;}
+  .cta-band .hero-ctas{justify-content:center;}
+
+  /* ---------- footer ---------- */
+  footer.site{background:var(--ink);color:var(--ivory-dim);border-top:1px solid rgba(201,161,90,.18);}
+  .foot-grid{
+    padding:56px 0 30px;
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;
+  }
+  .foot-grid h4{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 16px;}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:.9rem;}
+  .foot-grid ul a:hover{color:var(--brass-bright);}
+  .foot-bottom{
+    border-top:1px solid rgba(244,238,221,.1);
+    padding:20px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.05em;color:rgba(228,219,195,.45);
+  }
+
+  /* ---------- reveal utility ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:920px){
+    nav.links{display:none;}
+    .menu-toggle{display:inline-flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{display:none;}
+    .statbar .wrap{grid-template-columns:repeat(2,1fr);row-gap:20px;}
+    .statbar .stat:nth-child(3){border-left:1px solid rgba(22,30,25,.2);}
+    .ticket-grid{grid-template-columns:repeat(2,1fr);}
+    .about .wrap{grid-template-columns:1fr;}
+    .about-visual{display:none;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .reviews .wrap{grid-template-columns:1fr;}
+    .visit .wrap{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .ticket-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand" aria-label="Melbourne Barber Shop and Salon — home">
+      <div class="pole-cylinder" role="img" aria-label="Barber pole"></div>
+      <div class="brand-name">Melbourne Barber<small>Shop &amp; Salon · Est. 1962</small></div>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#about">Heritage</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="call-pill">(321) 254-3793</span>
+      <a class="btn btn-solid" href="tel:+13212543793">Book a Chair</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="wrap" style="display:none;padding-bottom:16px;">
+    <nav style="display:flex;flex-direction:column;gap:14px;color:var(--ivory);font-size:.95rem;">
+      <a href="#services">Services</a>
+      <a href="#about">Heritage</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+<div class="pole-strip" aria-hidden="true"></div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge-est"><b>1962</b><span>EST.</span></div>
+        <h1>Melbourne<br><em>Barber Shop</em><br>&amp; Salon</h1>
+        <p class="lede">Sarno Plaza's chair since 1962 — fades, hot towel shaves and beard work, done the old-fashioned way, with hair and beard coloring for the shop's newer regulars.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="tel:+13212543793">Call (321) 254-3793</a>
+          <a class="btn btn-ghost" href="#services">See Services &amp; Prices</a>
+        </div>
+        <div class="hero-trust">
+          <span class="stars">★★★★☆</span>
+          <span>4.1 · 89 Google reviews · Walk-ins welcome</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="pole-cap top"></div>
+        <div class="pole-cylinder" style="width:80px;height:260px;"></div>
+        <div class="pole-cap bottom"></div>
+        <div class="cap-shadow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="statbar">
+    <div class="wrap">
+      <div class="stat"><b>1962</b><span>Year Founded</span></div>
+      <div class="stat"><b>4.1 ★</b><span>89 Google Reviews</span></div>
+      <div class="stat"><b>Walk-Ins</b><span>Always Welcome</span></div>
+      <div class="stat"><b>Family</b><span>Owned &amp; Operated</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services pad" id="services">
+    <div class="wrap">
+      <div class="section-head on-dark reveal">
+        <span class="eyebrow">The Menu</span>
+        <h2>Services &amp; Pricing</h2>
+        <p>Every ticket, same attention to detail. Prices shown are typical starting rates — swap in your current price list any time.</p>
+      </div>
+      <div class="ticket-grid">
+        <article class="ticket reveal">
+          <span class="ticket-no">No. 01</span>
+          <h3>Classic Haircut</h3>
+          <div class="meta"><span>30 min</span><b>$28</b></div>
+          <p>Clipper or scissor cut, finished with a hot lather neck shave and style.</p>
+        </article>
+        <article class="ticket reveal">
+          <span class="ticket-no">No. 02</span>
+          <h3>Skin Fade</h3>
+          <div class="meta"><span>40 min</span><b>$35</b></div>
+          <p>Precision blend from skin to length with a sharp, freehand line-up.</p>
+        </article>
+        <article class="ticket reveal">
+          <span class="ticket-no">No. 03</span>
+          <h3>Hot Towel Shave</h3>
+          <div class="meta"><span>30 min</span><b>$40</b></div>
+          <p>Straight razor shave with hot towels and pre-shave oil — the original service since 1962.</p>
+        </article>
+        <article class="ticket reveal">
+          <span class="ticket-no">No. 04</span>
+          <h3>Beard Trim &amp; Line-Up</h3>
+          <div class="meta"><span>20 min</span><b>$20</b></div>
+          <p>Shape, trim and edge with straight razor detailing.</p>
+        </article>
+        <article class="ticket reveal">
+          <span class="ticket-no">No. 05</span>
+          <h3>Hair &amp; Beard Color</h3>
+          <div class="meta"><span>45 min</span><b>$45+</b></div>
+          <p>Gray blending or full color — one of the few shops in the area offering it in-chair.</p>
+        </article>
+        <article class="ticket reveal">
+          <span class="ticket-no">No. 06</span>
+          <h3>Kids Cut, 12 &amp; Under</h3>
+          <div class="meta"><span>25 min</span><b>$22</b></div>
+          <p>Patient, easygoing cuts for first-timers and long-time regulars alike.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="pole-strip" aria-hidden="true"></div>
+
+  <!-- ABOUT -->
+  <section class="about pad" id="about">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Since 1962</span>
+        <h2>A Sarno Plaza Fixture for Three Generations</h2>
+        <p>What started as a basic neighborhood barbershop has grown into a full-service shop without losing the parts that made it Melbourne's shop in the first place. We still do the fade, the hot towel shave and the straight-razor line-up the old way — and we've added full hair and beard coloring for the regulars who want more, making us one of the only shops in the area offering both under one roof.</p>
+        <p>Walk in or book ahead. Either way you get the same unhurried attention to detail and the kind of friendly, family-like service our regulars have been telling their friends about for over sixty years.</p>
+        <blockquote class="pull">
+          "Top tier service and attention to detail with a friendly, family like demeanor."
+          <cite>— Google Review</cite>
+        </blockquote>
+      </div>
+      <div class="about-visual reveal" aria-hidden="true">
+        <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="70" r="46" stroke="#C9A15A" stroke-width="2"/>
+          <path d="M60 150 Q100 120 140 150 L150 210 L50 210 Z" stroke="#C9A15A" stroke-width="2"/>
+          <path d="M76 60 C76 44 124 44 124 60 C124 80 112 92 100 92 C88 92 76 80 76 60Z" stroke="#E4C079" stroke-width="2"/>
+          <line x1="30" y1="30" x2="30" y2="200" stroke="#8C2F2A" stroke-width="3"/>
+          <line x1="34" y1="30" x2="34" y2="200" stroke="#F4EEDD" stroke-width="3"/>
+          <line x1="38" y1="30" x2="38" y2="200" stroke="#C9A15A" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery pad" id="gallery">
+    <div class="wrap">
+      <div class="section-head on-dark reveal">
+        <span class="eyebrow">In The Shop</span>
+        <h2>A Look Around</h2>
+        <p>Drop in your own shop photography here — chairs, the pole out front, fresh fades. The layout below is ready for it.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gtile wide reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A15A" stroke-width="1.4"><path d="M6 4l9 16M18 4L9 20" stroke-linecap="round"/></svg></div>
+        <div class="gtile tall reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A15A" stroke-width="1.4"><circle cx="7" cy="6" r="2.5"/><circle cx="7" cy="18" r="2.5"/><path d="M20 6L9 15M9 9l11 9" stroke-linecap="round"/></svg></div>
+        <div class="gtile reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A15A" stroke-width="1.4"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></div>
+        <div class="gtile reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A15A" stroke-width="1.4"><path d="M4 12h16M4 6h16M4 18h16" stroke-linecap="round"/></svg></div>
+        <div class="gtile wide reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A15A" stroke-width="1.4"><circle cx="12" cy="12" r="8"/></svg></div>
+      </div>
+      <div class="gallery-cta reveal">
+        <p>88+ photos already live on the shop's Google profile.</p>
+        <a class="btn btn-ghost" href="https://www.google.com/search?q=Melbourne+Barber+Shop+and+Salon+Sarno+Rd+Melbourne+FL" target="_blank" rel="noopener">View on Google →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews pad" id="reviews">
+    <div class="wrap">
+      <div class="rating-block reveal">
+        <span class="eyebrow">Reputation</span>
+        <b>4.1</b>
+        <span class="stars">★★★★☆</span>
+        <span>Based on 89 Google reviews</span>
+      </div>
+      <div class="review-card reveal">
+        <p>"Top tier service and attention to detail with a friendly, family like demeanor."</p>
+        <footer>Verified Google Review</footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit pad" id="visit">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Find The Shop</span>
+        <h2 style="text-transform:uppercase;font-size:clamp(1.8rem,3.6vw,2.4rem);margin-top:10px;">Visit Us In Sarno Plaza</h2>
+        <div class="info-row">
+          <div class="label">Address</div>
+          <div class="val">2104 Sarno Rd, Sarno Plaza #3002<br>Melbourne, FL 32935</div>
+        </div>
+        <div class="info-row">
+          <div class="label">Phone</div>
+          <div class="val"><a href="tel:+13212543793">(321) 254-3793</a></div>
+        </div>
+        <div class="info-row">
+          <div class="label">Hours</div>
+          <div class="val">
+            Mon – Fri: 9:00 AM – 5:00 PM<br>
+            Saturday: 9:00 AM – 3:00 PM<br>
+            Sunday: Closed
+            <div class="note">Sample hours — confirm current hours by phone before swapping in.</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="label">Good To Know</div>
+          <div class="val">Walk-ins welcome · Good for kids · Restroom on site</div>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe title="Map to Melbourne Barber Shop and Salon" loading="lazy" src="https://www.google.com/maps?q=2104+Sarno+Rd+Sarno+Plaza+%233002+Melbourne+FL+32935&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <span class="eyebrow">Ready When You Are</span>
+      <h2>Grab A Chair</h2>
+      <p>No appointment, no problem — walk-ins are always welcome. Prefer to book ahead? Give the shop a call.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="tel:+13212543793">Call (321) 254-3793</a>
+        <a class="btn btn-ghost" href="#visit">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand-name" style="color:var(--ivory);">Melbourne Barber<small style="color:var(--brass);">Shop &amp; Salon · Est. 1962</small></div>
+      <p style="margin-top:16px;font-size:.88rem;line-height:1.6;max-width:34ch;color:var(--ivory-dim);">Old-school fades, hot towel shaves and beard work in Sarno Plaza — Melbourne's chair since 1962.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#services">Services &amp; Pricing</a></li>
+        <li><a href="#about">Our Heritage</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li>2104 Sarno Rd, Sarno Plaza #3002</li>
+        <li>Melbourne, FL 32935</li>
+        <li><a href="tel:+13212543793">(321) 254-3793</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year"></span> Melbourne Barber Shop and Salon</span>
+    <span>Site design — replace with your studio credit</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const toggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => {
+    const open = mobileMenu.style.display === 'block';
+    mobileMenu.style.display = open ? 'none' : 'block';
+    toggle.setAttribute('aria-expanded', String(!open));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.style.display = 'none';
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal, .ticket').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
